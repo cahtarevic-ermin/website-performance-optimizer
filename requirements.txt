@@ -1,0 +1,389 @@
+📈 Website Performance Optimizer - Project Scope
+✅ Epic 1 — User Authentication & Accounts
+Scope:
+Implement JWT-based auth (register, login, refresh token)
+
+
+Email/password login + password reset
+
+
+Basic profile settings (name, email)
+
+
+Role support (user, admin)
+
+
+Secure session handling in frontend (Next.js)
+
+
+Rate limiting on auth endpoints
+
+
+Account verification email (optional)
+
+
+
+
+
+
+
+✅ Epic 2 — Project & URL Management
+Scope:
+CRUD for projects (a project = a domain)
+
+
+Multiple URLs per project
+
+
+Assign scans to a project
+
+
+Project dashboard with recent scans
+
+
+Save metadata: domain name, screenshot (optional)
+
+
+Permissions: only owner can access/modify a project
+
+
+
+
+
+
+
+
+
+✅ Epic 3 — Scan Engine Worker (Node/Nest Worker App)
+Scope:
+Worker service that receives scan requests from API
+
+
+Queue-based architecture (ex: Redis, SQS, BullMQ)
+
+
+Handle retries + failure reporting
+
+
+Shared DTO/interface library with main API
+
+
+Standardized scan result format
+
+
+Logging + monitoring for worker executions
+
+
+
+
+
+
+
+
+✅ Epic 4 — Lighthouse Performance Audit
+Scope:
+Run Lighthouse in headless Chrome
+
+
+Collect category scores:
+
+
+Performance, SEO, Accessibility, Best Practices, PWA
+
+
+Extract metrics:
+
+
+LCP, FCP, CLS, TTI, Speed Index, TBT
+
+
+Capture screenshots (optional)
+
+
+Store JSON results in database
+
+
+Validate and normalize Lighthouse output
+
+
+
+
+
+
+
+
+✅ Epic 5 — SEO Analysis Engine
+Scope:
+Analyze HTML for:
+
+
+Title length
+
+
+Meta description
+
+
+Canonical tag
+
+
+H1 existence
+
+
+Missing alt tags
+
+
+Check structured data (optional)
+
+
+Create SEO score + breakdown
+
+
+Save results in database
+
+
+
+
+
+
+
+
+✅ Epic 6 — Security Audit Engine
+Scope:
+Verify HTTPS
+
+
+Check SSL certificate and expiration
+
+
+Detect security headers:
+
+
+CSP, HSTS, X-Frame-Options, XSS-Protection, Referrer-Policy
+
+
+Identify directory indexing
+
+
+Detect exposed admin panels (/admin, /phpmyadmin)
+
+
+Basic vulnerability detection via known header patterns
+
+
+Create security score + issue list
+
+
+
+
+
+
+
+
+✅ Epic 7 — Code & Asset Analyzer
+Scope:
+Fetch raw HTML + linked assets
+
+
+Measure:
+
+
+Total JS bundle size
+
+
+Number of JS/CSS requests
+
+
+Inline vs external scripts
+
+
+Duplicate library detection
+
+
+Unminified files
+
+
+Largest scripts + assets
+
+
+Optional advanced features:
+
+
+Coverage-based unused JS detection
+
+
+Generate asset score + optimization hints
+
+
+
+
+
+
+
+✅ Epic 8 — Recommendation Engine
+Scope:
+Combine Lighthouse, SEO, Security, and Asset checks
+
+
+Apply rule-based heuristics:
+
+
+“Largest JS file > 500kb → enable code splitting”
+
+
+“Missing H1 → SEO warning”
+
+
+“No CSP header → Security risk”
+
+
+Categorize suggestions: Performance, SEO, Security, Assets
+
+
+Assign severity: High, Medium, Low
+
+
+Provide recommended fix + explanation
+
+
+Store recommendations with scan
+
+
+
+
+
+
+
+
+✅ Epic 9 — API & Webhooks
+Scope:
+REST API for triggering scans
+
+
+Endpoint for retrieving scan results
+
+
+Endpoint for listing past scans
+
+
+Webhooks for:
+
+
+Scan completed
+
+
+Scan failed
+
+
+API key management for external integrations
+
+
+
+
+
+
+
+
+
+✅ Epic 10 — Frontend Web App (Next.js)
+Scope:
+Landing page + marketing site
+
+
+Auth pages (login, register, forgot password)
+
+
+Dashboard:
+
+
+Recent scans
+
+
+Score cards
+
+
+Line charts of historical performance
+
+
+URL scan form
+
+
+Results page:
+
+
+Donut charts for scores
+
+
+Tables for warnings
+
+
+Graphs for metrics
+
+
+Recommendations
+
+
+Settings page (profile, theme, API keys)
+
+
+
+
+
+
+✅ Epic 11 — Reports & Storage
+Scope:
+Store raw JSON Lighthouse outputs
+
+
+Store normalized processed data
+
+
+Generate PDF report (optional)
+
+
+Downloadable JSON report
+
+
+Historical scan storage per project
+
+
+
+
+
+
+
+
+
+
+✅ Epic 12 — Infrastructure & DevOps
+Scope:
+Terraform scripts for:
+
+
+API hosting
+
+
+Worker hosting
+
+
+Database
+
+
+Queue system (Redis/SQS)
+
+
+Dockerization of all services
+
+
+CI/CD pipelines
+
+
+Error monitoring (Sentry)
+
+
+Logging system (Winston)
+
+
+Metrics dashboard (optional)
+
+
+
